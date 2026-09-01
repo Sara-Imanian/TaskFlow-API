@@ -1,38 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <title>Todo App</title>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">     
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Todo App</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='style.css') }}"
+    >
 </head>
+
 <body>
 
     <div class="container">
-        <h1>My Todo App</h1>
 
-        <form method="POST">
-            <input type="text"
-            name="todo"
-            placeholder="Enter a todo" required>
-            <button type="submit" class="add-btn">Add</button>
+        <h1>Stay organized. Get things done.</h1>
+
+
+        <!-- Create Task -->
+        <form id="task-form">
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Enter a task"
+                maxlength="200"
+                required
+            >
+
+            <button
+                type="submit"
+                class="add-btn"
+            >
+                Add
+            </button>
+
         </form>
 
+
+        <!-- Task List -->
         <div class="todo-box">
-            <ul>
-                {% for todo in todos %}
-                    <li class="todo-item">
-                        <label>
-                            <input type="checkbox">
-                            <span>{{ todo.text }}</span>
-                        </label>
-                        
-                        <a href="/delete/{{ todo.id }}"
-                        class="delete-btn">delete</a>
-                    </li>
-                {% endfor %}
+
+            <ul id="task-list">
+                <!-- Tasks will be added here -->
             </ul>
+
         </div>
+
     </div>
-    
+
+
+    <script>
+
+        const form = document.getElementById("task-form");
+        const titleInput = document.getElementById("title");
+        const taskList = document.getElementById("task-list");
+
+
+        // =========================
+        // GET ALL TASKS
+        // =========================
+
+        async function loadTasks() {
+
+            const response = await fetch("/tasks");
+
+            const tasks = await response.json();
+
+            taskList.innerHTML = "";
+
+
+            tasks.forEach(task => {
+
+                const li = document.createElement("li");
+
+                li.className = "todo-item";
+
+
+                li.innerHTML = `
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            ${task.completed ? "checked" : ""}
+                            onchange="toggleTask(${task.id}, this.checked)"
+                        >
+
+                        <span class="${task.completed ? "completed" : ""}">
+                            ${task.title}
+                        </span>
+
+                    </label>
+
+
+                    <button
+                        class="delete-btn"
+                        onclick="deleteTask(${task.id})"
+                    >
+                        Delete
+                    </button>
+
+                `;
+
+
+                taskList.appendChild(li);
+
+            });
+
+        }
+
+
+        // =========================
+        // CREATE TASK
+        // =========================
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const title = titleInput.value.trim();
+
+
+            if (!title) {
+                return;
+            }
+
+
+            await fetch("/tasks", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    title: title
+                })
+
+            });
+
+
+            titleInput.value = "";
+
+
+            loadTasks();
+
+        });
+
+
+        // =========================
+        // UPDATE TASK
+        // =========================
+
+        async function toggleTask(id, completed) {
+
+            await fetch(`/tasks/${id}`, {
+
+                method: "PATCH",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    completed: completed
+                })
+
+            });
+
+
+            loadTasks();
+
+        }
+
+
+        // =========================
+        // DELETE TASK
+        // =========================
+
+        async function deleteTask(id) {
+
+            await fetch(`/tasks/${id}`, {
+                method: "DELETE"
+            });
+
+
+            loadTasks();
+
+        }
+
+
+        // =========================
+        // INITIAL LOAD
+        // =========================
+
+        loadTasks();
+
+    </script>
+
 </body>
+
 </html>
