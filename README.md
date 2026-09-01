@@ -46,7 +46,7 @@ The todos are stored in an **in-memory list**, so the data is reset whenever the
 
 Install the dependencies:
 
-    pip install fastapi uvicorn
+    pip install -r requirements.txt
 
 Run the server:
 
