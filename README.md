@@ -1,22 +1,67 @@
-<h1 id="heading">Todo List</h1>
+# Todo List API
 
-This is my __First__ flask project
+A simple **Todo List REST API** built with **FastAPI**.
 
----
-
-### About 
-
-This todo contains the options `Add to list` and `Delete from list` it also has a `checkbox`
+This is my first FastAPI project, created to practice building APIs, handling HTTP requests, and implementing basic CRUD operations.
 
 ---
 
-- Flask 
+## About
+
+This project provides a simple Todo List API with the following operations:
+
+- Create a new todo
+- Get the list of todos
+- Update a todo
+- Delete a todo
+- Mark a todo as completed
+
+The todos are stored in an **in-memory list**, so the data is reset whenever the application restarts.
+
+---
+
+## Technologies
+
+- **Python**
+- **FastAPI**
+- **Uvicorn**
+- **Pydantic**
 - In-memory list
-- CRUD(Creat & Delete)
 
 ---
 
-## Image
+## CRUD Operations
 
-![Todo App img](image/todo_P.png)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/todos` | Create a new todo |
+| `GET` | `/todos` | Get all todos |
+| `GET` | `/todos/{id}` | Get a specific todo |
+| `PUT` | `/todos/{id}` | Update a todo |
+| `DELETE` | `/todos/{id}` | Delete a todo |
 
+---
+
+## Run the Project
+
+Install the dependencies:
+
+    pip install fastapi uvicorn
+
+Run the server:
+
+    uvicorn app:app --reload
+
+The API will be available at:
+
+    http://127.0.0.1:8000
+
+---
+
+## API Documentation
+
+FastAPI automatically provides interactive API documentation.
+
+### Swagger UI
+
+    http://127.0.0.1:8000/docs
