@@ -8,14 +8,7 @@ This project was created to practice building APIs, handling HTTP requests, impl
 
 ## About
 
-This project provides a simple Task Management API with the following operations:
-
-- Create a new task
-- Get the list of tasks
-- Get a specific task
-- Update a task
-- Delete a task
-- Mark a task as completed
+This project provides a simple Task Management API with the CRUD operations:
 
 The application also includes a simple frontend that communicates with the FastAPI backend using **JavaScript Fetch API and JSON**.
 
