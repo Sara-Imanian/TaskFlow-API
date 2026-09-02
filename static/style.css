@@ -15,7 +15,6 @@ body {
 
     margin: 0;
     min-height: 100vh;
-
     padding: 40px 20px;
 }
 
@@ -29,17 +28,14 @@ body {
     max-width: 650px;
 
     margin: 40px auto;
-
     padding: 35px;
 
     background-color: #f8fafc;
 
     border-radius: 20px;
-
     box-shadow:
         0 15px 40px rgba(30, 41, 59, 0.15);
 }
-
 
 /* =========================
    TITLE
@@ -47,17 +43,14 @@ body {
 
 h1 {
     text-align: center;
-
     color: #243b64;
 
     margin-top: 0;
     margin-bottom: 30px;
 
     font-size: 26px;
-
     font-weight: 500;
 }
-
 
 /* =========================
    FORM
@@ -65,15 +58,12 @@ h1 {
 
 form {
     display: flex;
-
     gap: 12px;
-
     padding: 12px;
 
     background-color: #e0e7ff;
 
     border-radius: 14px;
-
     margin-bottom: 25px;
 }
 
@@ -82,28 +72,59 @@ input[type="text"] {
     flex: 1;
 
     padding: 13px 15px;
-
     border: 1px solid #c7d2fe;
-
     border-radius: 10px;
-
     outline: none;
 
     font-size: 15px;
 
     background-color: #ffffff;
-
     color: #243b64;
 }
 
 
 input[type="text"]:focus {
     border-color: #818cf8;
-
     box-shadow:
         0 0 0 3px rgba(129, 140, 248, 0.2);
 }
 
+/*==========================
+   Input/Description
+========================= */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+
+.task-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+.task-title {
+    color: #243b64;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+.task-description {
+    color: #7b879d;
+    font-size: 13px;
+}
+
+
+.completed {
+    text-decoration: line-through;
+    color: #7b879d;
+}
 
 /* =========================
    ADD BUTTON
@@ -113,29 +134,22 @@ input[type="text"]:focus {
     padding: 12px 20px;
 
     border: none;
-
     border-radius: 10px;
-
     cursor: pointer;
 
     font-size: 15px;
 
     color: #ffffff;
-
     background-color: #e9967a;
-
     transition:
         transform 0.2s,
         background-color 0.2s;
 }
 
-
 .add-btn:hover {
     background-color: #df8065;
-
     transform: translateY(-2px);
 }
-
 
 /* =========================
    TASK LIST
@@ -148,28 +162,20 @@ input[type="text"]:focus {
 
 ul {
     list-style: none;
-
     padding: 0;
-
     margin: 0;
 }
 
-
 .todo-item {
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
 
     background-color: #eef2ff;
 
     border: 1px solid #dbe4ff;
-
     padding: 14px 16px;
-
     margin-bottom: 10px;
-
     border-radius: 12px;
 
     transition:
@@ -177,29 +183,22 @@ ul {
         box-shadow 0.2s;
 }
 
-
 .todo-item:hover {
     transform: translateY(-2px);
-
     box-shadow:
         0 6px 15px rgba(30, 41, 59, 0.08);
 }
 
-
 .todo-item label {
     display: flex;
-
     align-items: center;
-
     gap: 10px;
 
     color: #243b64;
-
     font-size: 16px;
 
     cursor: pointer;
 }
-
 
 /* =========================
    CHECKBOX
@@ -207,14 +206,11 @@ ul {
 
 .todo-item input[type="checkbox"] {
     width: 18px;
-
     height: 18px;
-
     cursor: pointer;
 
     accent-color: #7c8fd1;
 }
-
 
 /* =========================
    COMPLETED TASK
@@ -222,10 +218,8 @@ ul {
 
 .completed {
     text-decoration: line-through;
-
     color: #7b879d;
 }
-
 
 /* =========================
    DELETE BUTTON
@@ -235,15 +229,11 @@ ul {
     border: none;
 
     background-color: #ffe1d6;
-
     color: #d96f52;
 
     padding: 7px 10px;
-
     border-radius: 8px;
-
     cursor: pointer;
-
     font-size: 14px;
 
     transition:
@@ -251,13 +241,10 @@ ul {
         transform 0.2s;
 }
 
-
 .delete-btn:hover {
     background-color: #f8c6b6;
-
     transform: scale(1.05);
 }
-
 
 /* =========================
    RESPONSIVE
@@ -269,14 +256,11 @@ ul {
         padding: 22px;
     }
 
-
     form {
         flex-direction: column;
     }
 
-
     .add-btn {
         width: 100%;
     }
-
 }
