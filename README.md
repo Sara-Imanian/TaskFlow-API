@@ -18,18 +18,14 @@ Tasks are stored in a **SQLite database** using **SQLModel**.
 
 ## Technologies
 
+## Technologies
+
 - **Python**
 - **FastAPI**
-- **Uvicorn**
 - **SQLModel**
 - **SQLite**
-- **Pydantic**
-- **HTML**
-- **CSS**
 - **JavaScript**
-- **Fetch API**
-- **JSON**
-
+- **HTML & CSS**
 ---
 
 ## CRUD Operations
