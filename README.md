@@ -1,22 +1,25 @@
 # TaskFlow-API
 
-A simple **Todo List REST API** built with **FastAPI**.
+A simple **Task Management REST API** built with **FastAPI**.
 
-This is my first FastAPI project, created to practice building APIs, handling HTTP requests, and implementing basic CRUD operations.
+This project was created to practice building APIs, handling HTTP requests, implementing CRUD operations, validation, error handling, and connecting an API to a SQLite database.
 
 ---
 
 ## About
 
-This project provides a simple Todo List API with the following operations:
+This project provides a simple Task Management API with the following operations:
 
-- Create a new todo
-- Get the list of todos
-- Update a todo
-- Delete a todo
-- Mark a todo as completed
+- Create a new task
+- Get the list of tasks
+- Get a specific task
+- Update a task
+- Delete a task
+- Mark a task as completed
 
-The todos are stored in an **in-memory list**, so the data is reset whenever the application restarts.
+The application also includes a simple frontend that communicates with the FastAPI backend using **JavaScript Fetch API and JSON**.
+
+Tasks are stored in a **SQLite database** using **SQLModel**.
 
 ---
 
@@ -25,8 +28,14 @@ The todos are stored in an **in-memory list**, so the data is reset whenever the
 - **Python**
 - **FastAPI**
 - **Uvicorn**
+- **SQLModel**
+- **SQLite**
 - **Pydantic**
-- In-memory list
+- **HTML**
+- **CSS**
+- **JavaScript**
+- **Fetch API**
+- **JSON**
 
 ---
 
@@ -34,11 +43,11 @@ The todos are stored in an **in-memory list**, so the data is reset whenever the
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `POST` | `/todos` | Create a new todo |
-| `GET` | `/todos` | Get all todos |
-| `GET` | `/todos/{id}` | Get a specific todo |
-| `PUT` | `/todos/{id}` | Update a todo |
-| `DELETE` | `/todos/{id}` | Delete a todo |
+| `POST` | `/tasks` | Create a new task |
+| `GET` | `/tasks` | Get all tasks |
+| `GET` | `/tasks/{task_id}` | Get a specific task |
+| `PATCH` | `/tasks/{task_id}` | Update a task |
+| `DELETE` | `/tasks/{task_id}` | Delete a task |
 
 ---
 
@@ -50,9 +59,9 @@ Install the dependencies:
 
 Run the server:
 
-    uvicorn app:app --reload
+    python -m uvicorn app:app --reload
 
-The API will be available at:
+The application will be available at:
 
     http://127.0.0.1:8000
 
