@@ -18,8 +18,6 @@ Tasks are stored in a **SQLite database** using **SQLModel**.
 
 ## Technologies
 
-## Technologies
-
 - **Python**
 - **FastAPI**
 - **SQLModel**
