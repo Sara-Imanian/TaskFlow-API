@@ -3,9 +3,7 @@ const titleInput = document.getElementById("title");
 const descriptionInput = document.getElementById("description");
 const taskList = document.getElementById("task-list");
 
-// =========================
 // GET ALL TASKS
-// =========================
 
 async function loadTasks() {
     const response = await fetch("/tasks");
@@ -16,7 +14,6 @@ async function loadTasks() {
     tasks.forEach(task => {
         const li = document.createElement("li");
         li.className = "todo-item";
-
         li.innerHTML = `
             <label>
                 <input
@@ -50,9 +47,8 @@ async function loadTasks() {
     });
 }
 
-// =========================
+
 // CREATE TASK
-// =========================
 
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -63,59 +59,37 @@ form.addEventListener("submit", async (event) => {
     if (!title) {
         return;
     }
-
     await fetch("/tasks", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-
+        headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
             title: title,
             description: description || null
         })
     });
-
     titleInput.value = "";
     descriptionInput.value = "";
 
     loadTasks();
 });
 
-// =========================
-// UPDATE TASK
-// =========================
 
 async function toggleTask(id, completed) {
     await fetch(`/tasks/${id}`, {
         method: "PATCH",
-
-        headers: {
-            "Content-Type": "application/json"
-        },
-
+        headers: { "Content-Type": "application/json"},
         body: JSON.stringify({
             completed: completed
         })
     });
-
     loadTasks();
 }
-
-// =========================
-// DELETE TASK
-// =========================
 
 async function deleteTask(id) {
     await fetch(`/tasks/${id}`, {
         method: "DELETE"
     });
-
     loadTasks();
 }
-
-// =========================
-// INITIAL LOAD
-// =========================
 
 loadTasks();

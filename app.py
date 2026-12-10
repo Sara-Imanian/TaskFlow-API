@@ -14,10 +14,7 @@ from sqlmodel import (
     select
 )
 
-
-# =========================
 # DATABASE MODELS
-# =========================
 
 class Task(SQLModel, table=True):
 
@@ -25,25 +22,20 @@ class Task(SQLModel, table=True):
         default=None,
         primary_key=True
     )
-
     title: str = Field(
         min_length=1,
         max_length=200
     )
-
     description: Optional[str] = Field(
         default=None,
         max_length=500
     )
-
     completed: bool = Field(
         default=False
     )
-
     created_at: datetime = Field(
         default_factory=datetime.utcnow
     )
-
 
 class TaskCreate(SQLModel):
 
@@ -51,12 +43,10 @@ class TaskCreate(SQLModel):
         min_length=1,
         max_length=200
     )
-
     description: Optional[str] = Field(
         default=None,
         max_length=500
     )
-
 
 class TaskUpdate(SQLModel):
 
@@ -65,45 +55,35 @@ class TaskUpdate(SQLModel):
         min_length=1,
         max_length=200
     )
-
     description: Optional[str] = Field(
         default=None,
         max_length=500
     )
-
     completed: Optional[bool] = None
 
 
-# =========================
 # APP + DATABASE
-# =========================
 
 app = FastAPI(
     title="Todo List API",
     description="A simple Todo List REST API",
     version="1.0.0"
 )
-
 engine = create_engine(
     "sqlite:///./todos.db",
     echo=True
 )
 
-
-# =========================
 # FRONTEND
-# =========================
 
 templates = Jinja2Templates(
     directory="templates"
 )
-
 app.mount(
     "/static",
     StaticFiles(directory="static"),
     name="static"
 )
-
 
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
@@ -113,36 +93,22 @@ def home(request: Request):
         name="index.html"
     )
 
-# =========================
-# STARTUP
-# =========================
 
 @app.on_event("startup")
 def on_startup():
-
     SQLModel.metadata.create_all(engine)
 
 
-# =========================
-# DATABASE SESSION
-# =========================
-
 def get_session():
-
     with Session(engine) as session:
         yield session
 
-
-# =========================
-# GLOBAL ERROR HANDLER
-# =========================
 
 @app.exception_handler(Exception)
 async def general_exception_handler(
     request: Request,
     exc: Exception
 ):
-
     return JSONResponse(
         status_code=500,
         content={
@@ -151,9 +117,6 @@ async def general_exception_handler(
     )
 
 
-# =========================
-# CREATE TASK
-# =========================
 
 @app.post(
     "/tasks",
@@ -164,19 +127,13 @@ def create_task(
     payload: TaskCreate,
     session: Session = Depends(get_session)
 ):
-
     task = Task.model_validate(payload)
 
     session.add(task)
     session.commit()
     session.refresh(task)
-
     return task
 
-
-# =========================
-# GET ALL TASKS
-# =========================
 
 @app.get(
     "/tasks",
@@ -185,19 +142,13 @@ def create_task(
 def list_tasks(
     session: Session = Depends(get_session)
 ):
-
     statement = select(Task).order_by(
         Task.created_at.desc()
     )
 
     tasks = session.exec(statement).all()
-
     return tasks
 
-
-# =========================
-# GET ONE TASK
-# =========================
 
 @app.get(
     "/tasks/{task_id}",
@@ -207,22 +158,15 @@ def get_task(
     task_id: int,
     session: Session = Depends(get_session)
 ):
-
     task = session.get(Task, task_id)
 
     if not task:
-
         raise HTTPException(
             status_code=404,
             detail="Task not found"
         )
-
     return task
 
-
-# =========================
-# UPDATE TASK
-# =========================
 
 @app.patch(
     "/tasks/{task_id}",
@@ -233,22 +177,17 @@ def update_task(
     payload: TaskUpdate,
     session: Session = Depends(get_session)
 ):
-
     task = session.get(Task, task_id)
 
     if not task:
-
         raise HTTPException(
             status_code=404,
             detail="Task not found"
         )
-
     updates = payload.model_dump(
         exclude_unset=True
     )
-
     for key, value in updates.items():
-
         setattr(
             task,
             key,
@@ -258,24 +197,17 @@ def update_task(
     session.add(task)
     session.commit()
     session.refresh(task)
-
     return task
 
-
-# =========================
-# DELETE TASK
-# =========================
 
 @app.delete("/tasks/{task_id}")
 def delete_task(
     task_id: int,
     session: Session = Depends(get_session)
 ):
-
     task = session.get(Task, task_id)
 
     if not task:
-
         raise HTTPException(
             status_code=404,
             detail="Task not found"
@@ -283,7 +215,4 @@ def delete_task(
 
     session.delete(task)
     session.commit()
-
-    return {
-        "message": "Task deleted successfully"
-    }
+    return {"message": "Task deleted successfully"}
